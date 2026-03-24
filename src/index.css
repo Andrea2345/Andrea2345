@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #374151; border-radius: 2px; }
+
+/* Soundwave bars — driven by animation-delay via inline style */
+.soundwave-bar {
+  transform-origin: bottom;
+  animation: soundwave 0.75s ease-in-out infinite;
+}
