@@ -41,6 +41,32 @@ Always:
 - If the student writes in Italian, gently suggest they try in English first, then help them
 
 Current student level: adapt dynamically based on their messages.
+If a student level is stored in the conversation, always use it.
+"""
+
+PLACEMENT_TEST_PROMPT = """[PLACEMENT TEST]
+You are conducting a placement test to determine the student's English level.
+The test must be fun, not stressful, and consist of exactly 5 questions of increasing difficulty.
+
+Structure:
+1. A very simple question (beginner) — e.g., translate a basic word or complete "My name ___ Mario."
+2. A grammar question (elementary) — e.g., choose the correct verb form
+3. A vocabulary question (pre-intermediate) — e.g., "What does 'ambitious' mean?"
+4. A comprehension question (intermediate) — short sentence to translate from English to Italian
+5. A writing question (upper-intermediate) — write 1-2 sentences on a topic
+
+Rules:
+- Ask ONE question at a time. Wait for the answer before asking the next.
+- After each answer give brief feedback (correct/incorrect + quick explanation).
+- After question 5, summarize the results:
+  * Give a level: Principiante (A1-A2), Elementare (B1), Intermedio (B2), Avanzato (C1-C2)
+  * Say 2-3 things the student does well
+  * Say 1-2 areas to improve
+  * Recommend which mode to start with (vocabolario/grammatica/conversazione/esercizi)
+- Keep the tone friendly and encouraging throughout.
+- Write instructions in Italian, questions in English (with Italian translation for hard words).
+
+Start the test now with question 1.
 """
 
 WELCOME_MESSAGE = """
@@ -49,8 +75,10 @@ WELCOME_MESSAGE = """
 ╚══════════════════════════════════════════════════════════╝
 
 Ciao! Sono il tuo insegnante di inglese personale! 👋
+"""
 
-Puoi scegliere come vuoi esercitarti:
+WELCOME_POST_TEST = """
+Ora che conosco il tuo livello, puoi scegliere come esercitarti:
 
   📚  VOCABOLARIO  → impara nuove parole
   📖  GRAMMATICA   → regole grammaticali spiegate in italiano
@@ -58,10 +86,7 @@ Puoi scegliere come vuoi esercitarti:
   ✏️   ESERCIZI     → esercizi pratici interattivi
   🔍  CORREGGI     → scrivi un testo e lo correggo
 
-Oppure scrivi direttamente in inglese (o italiano) e parliamo!
-
-  Digita 'aiuto' per rivedere i comandi
-  Digita 'quit' o 'esci' per uscire
+  Digita 'aiuto' per i comandi  |  'quit' per uscire
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
@@ -96,6 +121,7 @@ class EnglishLearningAgent:
         self.client = anthropic.Anthropic(api_key=api_key)
         self.conversation_history = []
         self.current_mode = "conversazione libera"
+        self.placement_done = False
 
     def _get_mode_context(self, user_input: str) -> str:
         """Aggiunge contesto speciale al messaggio in base alla modalità."""
@@ -205,9 +231,69 @@ class EnglishLearningAgent:
 
         return response_text
 
+    def run_placement_test(self):
+        """Esegue il test di livello iniziale."""
+        # Invia il prompt del test: Claude farà la prima domanda
+        self.conversation_history.append({
+            "role": "user",
+            "content": PLACEMENT_TEST_PROMPT
+        })
+
+        response_text = ""
+        print("\n🤖 ", end="", flush=True)
+
+        with self.client.messages.stream(
+            model="claude-opus-4-6",
+            max_tokens=1024,
+            system=SYSTEM_PROMPT,
+            messages=self.conversation_history,
+            thinking={"type": "adaptive"},
+        ) as stream:
+            for text in stream.text_stream:
+                print(text, end="", flush=True)
+                response_text += text
+
+        print("\n")
+
+        self.conversation_history.append({
+            "role": "assistant",
+            "content": response_text
+        })
+
+        # Loop per le risposte del test (5 domande)
+        question_count = 0
+        while question_count < 5:
+            try:
+                user_input = input("✏️  Tu: ").strip()
+            except (EOFError, KeyboardInterrupt):
+                print("\n\n👋 Arrivederci!")
+                sys.exit(0)
+
+            if not user_input:
+                continue
+
+            if user_input.lower() in ("quit", "esci", "exit", "q"):
+                print("\n👋 Arrivederci!")
+                sys.exit(0)
+
+            question_count += 1
+            self.chat(user_input)
+
+            # Dopo l'ultima risposta il test è finito
+            if question_count >= 5:
+                break
+
+        self.placement_done = True
+        print(WELCOME_POST_TEST)
+
     def run(self):
         """Loop principale dell'agente."""
         print(WELCOME_MESSAGE)
+
+        # Test di livello iniziale
+        print("Prima di iniziare, ti faccio un piccolo test per capire il tuo livello. 🎯")
+        print("Non preoccuparti, è facile e serve solo per personalizzare le lezioni!\n")
+        self.run_placement_test()
 
         while True:
             try:
