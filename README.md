@@ -36,3 +36,9 @@ npm run dev
 ```
 
 Build for production with `npm run build`; preview it with `npm run preview`.
+
+## Static HTML version
+
+`static/` contains a dependency-free HTML/CSS/JS copy of the same site — no
+build step required. Open `static/index.html` directly in a browser, or serve
+the folder (e.g. `python3 -m http.server` from inside `static/`).
