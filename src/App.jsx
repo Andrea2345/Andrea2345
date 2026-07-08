@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
+import LandingPage from './LandingPage.jsx'
 
 // ─── Config ───────────────────────────────────────────────────────────────────
 //
@@ -66,6 +67,16 @@ const WAVE_HEIGHTS = [3, 5, 8, 6, 10, 7, 4, 9, 5, 3] // relative heights in px �
 
 // ─── App ──────────────────────────────────────────────────────────────────────
 export default function App() {
+  const [view, setView] = useState('landing') // landing | tutor
+
+  if (view === 'landing') {
+    return <LandingPage onStart={() => setView('tutor')} />
+  }
+
+  return <Tutor />
+}
+
+function Tutor() {
   const [level,    setLevel]    = useState('B1')
   const [messages, setMessages] = useState([GREETING])
   const [status,   setStatus]   = useState('idle')   // idle | listening | processing | speaking
