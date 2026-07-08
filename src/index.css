@@ -2,13 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom scrollbar */
-::-webkit-scrollbar       { width: 4px; }
-::-webkit-scrollbar-track  { background: transparent; }
-::-webkit-scrollbar-thumb  { background: #374151; border-radius: 2px; }
+html {
+  scroll-behavior: smooth;
+}
 
-/* Soundwave bars — driven by animation-delay via inline style */
-.soundwave-bar {
-  transform-origin: bottom;
-  animation: soundwave 0.75s ease-in-out infinite;
+body {
+  background-color: #0B0B0D;
+  color: #fff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar       { width: 8px; height: 8px; }
+::-webkit-scrollbar-track  { background: #0B0B0D; }
+::-webkit-scrollbar-thumb  { background: #FF8000; border-radius: 4px; }
+
+/* Marquee ticker */
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+/* Photo placeholder — stand-in for real photography, tinted with a caption */
+.photo-placeholder {
+  background:
+    linear-gradient(135deg, rgba(255,128,0,0.35), rgba(0,0,0,0.85)),
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 12px);
+}
+
+/* Snap-scrolling gallery rows */
+.snap-row {
+  scroll-snap-type: x mandatory;
+}
+.snap-row > * {
+  scroll-snap-align: start;
 }
