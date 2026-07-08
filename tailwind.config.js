@@ -3,14 +3,30 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
+      colors: {
+        papaya: {
+          DEFAULT: '#FF8000',
+          light: '#FFA24D',
+          dark: '#CC6600',
+        },
+        ink: {
+          DEFAULT: '#0B0B0D',
+          soft: '#141417',
+        },
+      },
+      fontFamily: {
+        display: ['"Archivo Black"', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
       keyframes: {
-        soundwave: {
-          '0%, 100%': { transform: 'scaleY(0.35)' },
-          '50%':       { transform: 'scaleY(1.3)'  },
+        marquee: {
+          '0%':   { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
       },
       animation: {
-        soundwave: 'soundwave 0.75s ease-in-out infinite',
+        marquee: 'marquee 18s linear infinite',
+        'marquee-slow': 'marquee 32s linear infinite',
       },
     },
   },
