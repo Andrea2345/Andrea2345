@@ -6,10 +6,10 @@ import CardSwap, { Card } from './CardSwap'
 // CONTENUTO — sostituisci questi placeholder con i dati reali della playlist.
 // ---------------------------------------------------------------------------
 const CONFIG = {
-  birthDate: '00.00.0000', // es. "14.02.2021"
-  totalMinutes: 0, // durata totale in minuti, es. 412
-  artistsCount: 0, // numero di artisti distinti, es. 63
-  playlistUrl: '#', // link Spotify / Apple Music
+  birthDate: '2019',
+  totalMinutes: 2518, // 41h 58m
+  artistsCount: 500,
+  playlistUrl: 'https://open.spotify.com/playlist/1P3TPVexynLDrprVb7b3g6?si=93f84fc8e8104d4e',
   tracklist: [
     { artist: 'ARTISTA 01', title: 'Titolo traccia' },
     { artist: 'ARTISTA 02', title: 'Titolo traccia' },
@@ -233,7 +233,7 @@ function CTA() {
         <span className="absolute inset-0 -z-10 origin-left scale-x-0 bg-acid-yellow transition-transform duration-300 group-hover:scale-x-100" />
         Ascolta 888
       </motion.a>
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40">Spotify · Apple Music</p>
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-cream/40">Spotify</p>
     </section>
   )
 }
