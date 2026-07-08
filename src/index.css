@@ -2,13 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom scrollbar */
-::-webkit-scrollbar       { width: 4px; }
-::-webkit-scrollbar-track  { background: transparent; }
-::-webkit-scrollbar-thumb  { background: #374151; border-radius: 2px; }
+html {
+  scroll-behavior: smooth;
+}
 
-/* Soundwave bars — driven by animation-delay via inline style */
-.soundwave-bar {
-  transform-origin: bottom;
-  animation: soundwave 0.75s ease-in-out infinite;
+body {
+  background-color: #0a0a0a;
+  color: #f2f0eb;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #1a6fff; border-radius: 0; }
+
+::selection {
+  background: #edff00;
+  color: #0a0a0a;
+}
+
+/* CardSwap */
+.card-swap-container {
+  position: relative;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.card-swap-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 2px solid #f2f0eb;
+  background: #101010;
+  will-change: transform;
 }
